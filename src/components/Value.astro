@@ -1,0 +1,7 @@
+---
+// Prints a value, or the "not available yet" marker when there is none
+import { ui, type Lang, type Text } from '../data/site';
+interface Props { value: Text | null; lang: Lang }
+const { value, lang } = Astro.props;
+---
+{value ? value[lang] : <span class="missing">{ui.missing[lang]}</span>}
