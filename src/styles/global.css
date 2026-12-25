@@ -1,20 +1,13 @@
 @import '@fontsource-variable/hanken-grotesk';
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #ffffff;
   --ink: #000000;
   --quiet: #595959;
   --line: #c9c9c9;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --measure: 64ch;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #000000;
-  --ink: #ffffff;
-  --quiet: #a8a8a8;
-  --line: #444444;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -48,14 +41,6 @@ a:hover { text-decoration-thickness: 3px; }
 .bar nav { display: flex; gap: 1.5rem; margin-right: auto; overflow-x: auto; scrollbar-width: none; }
 .bar a { text-decoration: none; white-space: nowrap; padding: 0.6rem 0; }
 .bar a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.theme {
-  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
-  display: grid; place-items: center;
-}
-.theme::before {
-  content: ''; width: 1.15rem; height: 1.15rem; border: 2px solid; border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-}
 
 /* Signature: each line of a heading sits between two rules that run in from the left edge */
 .ruled { font-weight: 750; letter-spacing: -0.03em; margin-left: calc(-1 * var(--gutter)); }
@@ -138,4 +123,4 @@ footer { margin-top: clamp(4rem, 9vw, 8rem); padding: 1.5rem var(--gutter) 2.5re
   .hero { min-height: 0; gap: 2.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media print { .bar, .theme { display: none; } }
+@media print { .bar { display: none; } }
