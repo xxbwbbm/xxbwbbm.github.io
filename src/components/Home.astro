@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Value from './Value.astro';
+import { about, beyond, contact, home, links, record, research, skills, ui, type Lang } from '../data/site';
+import { projects } from '../data/projects';
+import survey from '../assets/projects/survey.png';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = lang === 'vi' ? '/vi/' : '/';
+const work = (slug: string) => slug === 'research'
+  ? { name: ui.nav.research[lang], href: `${base}#research` }
+  : { name: projects.find((p) => p.slug === slug)!.name, href: `${base}projects/${slug}/` };
+---
+<Base lang={lang} title={home.title[lang]} description={home.intro[lang]} path="">
+  <div class="hero">
+    <h1 class="ruled" aria-label="Huỳnh Châu Anh Khoa"><span>Huỳnh Châu</span><span>Anh Khoa</span></h1>
+    <div class="foot">
+      <p>{home.intro[lang]}</p>
+      <div class="links">
+        <a href={links.github}>GitHub</a>
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={`mailto:${links.email}`}>Email</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <h2 class="ruled"><span>{ui.nav.about[lang]}</span></h2>
+    <div class="two">
+      <figure class="remarks stack">
+        <figcaption class="byline">{about.byline[lang]}</figcaption>
+        <blockquote>{about.paragraphs.map((p) => <p>{p[lang]}</p>)}</blockquote>
+        <p class="quiet">{about.note[lang]}</p>
+      </figure>
+      <dl class="rows">
+        {about.facts.map((f) => <div><dt>{f.label[lang]}</dt><dd><Value value={f.value} lang={lang} /></dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <h2 class="ruled"><span>{ui.nav.projects[lang]}</span></h2>
+    {projects.map((p) => (
+      <article class="project">
+        <div class="stack" style="align-content: start">
+          <h3><a href={`${base}projects/${p.slug}/`}>{p.name}</a></h3>
+          <p>{p.summary[lang]}</p>
+          <p class="quiet">{p.stack.join(', ')}</p>
+          <p><strong>{ui.myPart[lang]}.</strong> {p.part[0][lang]}</p>
+          <div class="links">
+            <a href={`${base}projects/${p.slug}/`}>{ui.readMore[lang]} {p.name}</a>
+            <a href={p.repo}>{ui.code[lang]}</a>
+          </div>
+        </div>
+        {p.images[0]
+          ? <Image class="shot" src={p.images[0].src} alt={p.images[0].alt[lang]} widths={[480, 800, 1200]} sizes="(max-width: 760px) 90vw, 45vw" />
+          : <div class="empty"><span class="missing">{lang === 'vi' ? 'Ảnh chụp: chưa có' : 'Screenshot: not available yet'}</span></div>}
+      </article>
+    ))}
+    <p class="stats" data-stats data-lang={lang} hidden></p>
+  </section>
+
+  <section class="block" id="research">
+    <h2 class="ruled"><span>{ui.nav.research[lang]}</span></h2>
+    <div class="two">
+      <div class="stack">
+        <h3 style="font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.25">{research.title[lang]}</h3>
+        {research.body.map((p) => <p>{p[lang]}</p>)}
+        <div class="links"><a href={research.surveyUrl}>{research.survey[lang]}</a><a href={research.codeUrl}>{ui.code[lang]}</a></div>
+      </div>
+      <dl class="rows">
+        {research.rows.map((r) => <div><dt>{r.label[lang]}</dt><dd><Value value={r.value} lang={lang} /></dd></div>)}
+      </dl>
+    </div>
+    <figure class="figure" style="margin-top: 3rem">
+      <Image src={survey} alt={research.figure[lang]} widths={[600, 1000, 1644]} sizes="90vw" />
+      <figcaption>{research.figure[lang]}</figcaption>
+    </figure>
+  </section>
+
+  <section class="block" id="skills">
+    <h2 class="ruled"><span>{ui.nav.skills[lang]}</span></h2>
+    <div class="groups">
+      {skills.map((g) => (
+        <div>
+          <h3>{g.group[lang]}</h3>
+          <dl class="rows">
+            {g.items.map((s) => (
+              <div>
+                <dt>{s.name}</dt>
+                <dd class="quiet">{s.used?.map((u, i) => <>{i > 0 && ', '}<a href={work(u).href}>{work(u).name}</a></>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block" id="record">
+    <h2 class="ruled"><span>{ui.nav.record[lang]}</span></h2>
+    <div class="groups">
+      {record.map((g) => (
+        <div>
+          <h3>{g.heading[lang]}</h3>
+          <dl class="rows">
+            {g.rows.map((r) => <div><dt>{r.name[lang]}</dt><dd><Value value={r.detail} lang={lang} /></dd></div>)}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="block" id="beyond">
+    <h2 class="ruled"><span>{ui.nav.beyond[lang]}</span></h2>
+    <div class="two">
+      <div class="stack">
+        <p>{beyond.hobbies[lang]}</p>
+        <dl class="rows"><div><dt>{beyond.gallery[lang]}</dt><dd><Value value={null} lang={lang} /></dd></div></dl>
+      </div>
+      <div class="stack">
+        <h3>{beyond.filmsTitle[lang]}</h3>
+        <ul class="rows">{beyond.films.map((f) => <li><a href={f.url}>{f.name}</a><span class="quiet">{f.year}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <h2 class="ruled"><span>{ui.nav.contact[lang]}</span></h2>
+    <div class="stack">
+      <p>{contact.line[lang]}</p>
+      <a class="mail" href={`mailto:${links.email}`}>{links.email}</a>
+      <div class="links">
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={links.github}>GitHub</a>
+        <a href={links.instagram}>Instagram</a>
+        <a href={links.facebook}>Facebook</a>
+        {links.cv ? <a href={links.cv}>{contact.cv[lang]}</a> : <span class="item">{contact.cv[lang]}: <span class="missing">{ui.missing[lang].toLowerCase()}</span></span>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Numbers come from the profile repo, which refreshes them by itself. No data, no line.
+  const el = document.querySelector<HTMLElement>('[data-stats]')!;
+  fetch('https://raw.githubusercontent.com/xxbwbbm/xxbwbbm/main/assets/stats.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((s) => {
+      if (![s.commits, s.prs].every(Number.isFinite)) return;
+      el.textContent = el.dataset.lang === 'vi'
+        ? `Trên GitHub trong 12 tháng qua: ${s.commits} commit. Tổng số pull request: ${s.prs}. Cập nhật ${s.updated}.`
+        : `On GitHub over the last 12 months: ${s.commits} commits. Pull requests in total: ${s.prs}. Updated ${s.updated}.`;
+      el.hidden = false;
+    })
+    .catch(() => {});
+</script>

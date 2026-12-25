@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../data/site';
+import { projects, type Project } from '../data/projects';
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const base = lang === 'vi' ? '/vi/' : '/';
+const next = projects[(projects.indexOf(p) + 1) % projects.length];
+---
+<Base lang={lang} title={`${p.name}, Huỳnh Châu Anh Khoa`} description={p.summary[lang]} path={`projects/${p.slug}/`}>
+  <article class="case">
+    <h1 class="ruled"><span>{p.name}</span></h1>
+    <div class="top">
+      <p class="lead">{p.summary[lang]}</p>
+      <p class="quiet">{p.stack.join(', ')}</p>
+      <div class="links">
+        <a href={p.repo}>{ui.code[lang]}</a>
+        {p.live && <a href={p.live}>{ui.live[lang]}</a>}
+      </div>
+    </div>
+    <div class="shots">
+      {p.images.length
+        ? p.images.map((i) => <Image src={i.src} alt={i.alt[lang]} widths={[480, 900, 1400]} sizes="(max-width: 960px) 90vw, 45vw" />)
+        : <div class="empty"><span class="missing">{lang === 'vi' ? 'Ảnh chụp: chưa có' : 'Screenshot: not available yet'}</span></div>}
+    </div>
+    <div class="part"><h2>{ui.problem[lang]}</h2><p>{p.problem[lang]}</p></div>
+    <div class="part"><h2>{ui.how[lang]}</h2><ol class="steps">{p.steps.map((s) => <li><span>{s[lang]}</span></li>)}</ol></div>
+    <div class="part"><h2>{ui.myPart[lang]}</h2><ul class="list">{p.part.map((s) => <li>{s[lang]}</li>)}</ul></div>
+    <div class="part"><h2>{ui.result[lang]}</h2><p>{p.result[lang]}</p></div>
+    <div class="part"><h2>{ui.limits[lang]}</h2><p>{p.limits[lang]}</p></div>
+    <div class="after">
+      <a href={`${base}#projects`}>{ui.all[lang]}</a>
+      <a href={`${base}projects/${next.slug}/`}>{ui.next[lang]}: {next.name}</a>
+    </div>
+  </article>
+</Base>
