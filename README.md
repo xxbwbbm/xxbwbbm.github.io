@@ -25,4 +25,4 @@ For the CV, put the file at `public/cv.pdf` and set `links.cv` to `'/cv.pdf'`.
 
 Pushing to `main` runs `.github/workflows/deploy.yml`. In **Settings > Pages**, Source must be **GitHub Actions**.
 
-The original site is kept under the tag `v1-original`.
+The original site is kept on the branch `archive/v1-original`.
