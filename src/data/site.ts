@@ -24,6 +24,7 @@ export const ui = {
     contact: { en: 'Contact', vi: 'Liên hệ' },
   },
   skip: { en: 'Skip to content', vi: 'Tới nội dung chính' },
+  theme: { en: 'Switch light or dark', vi: 'Đổi sáng hoặc tối' },
   menu: { en: 'Main', vi: 'Chính' },
   myPart: { en: 'My part', vi: 'Phần tôi làm' },
   problem: { en: 'The problem', vi: 'Bài toán' },
